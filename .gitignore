@@ -1,0 +1,55 @@
+# macOS / editor
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+*.swp
+*~
+.idea/
+.vscode/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Secrets — never commit
+env.sh
+.env
+*.pem
+*_key.json
+
+# Large raw & processed data (keep structure docs only)
+data/raw/
+data/cache/
+data/processed/stageB/claim_list/
+data/processed/stageC/ocr_text/
+data/index/product_index.json
+
+# Large final artifacts (sync via scripts, not git)
+data/final/dataset*.jsonl
+data/final/all_results*.jsonl
+data/final/v2/
+data/final/v4/
+data/final/*.pt
+data/processed/stageA/raw_aspects*.jsonl
+data/processed/stageA/resolved_aspects.jsonl
+data/processed/stageB/pair_records.jsonl
+data/processed/stageC/fact_records.jsonl
+data/processed/stageC/evidence_*.json
+data/processed/labels.jsonl
+
+# Server snapshot & reference clones
+_server_snapshot/
+reference/
+
+# Logs
+*.log
+logs/
+
+# Model weights
+*.pt
+*.pth
+*.bin
+*.safetensors
+checkpoints/

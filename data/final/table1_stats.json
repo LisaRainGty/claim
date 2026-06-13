@@ -1,0 +1,83 @@
+{
+ "n_pairs": 16679,
+ "n_pos": 643,
+ "pos_rate": 0.0386,
+ "n_products": 550,
+ "n_attributes": 3951,
+ "n_rooms": 110,
+ "split": {
+  "train": {
+   "n": 11675,
+   "pos": 406,
+   "pos_rate": 0.0348
+  },
+  "val": {
+   "n": 1668,
+   "pos": 120,
+   "pos_rate": 0.0719
+  },
+  "test": {
+   "n": 3336,
+   "pos": 117,
+   "pos_rate": 0.0351
+  }
+ },
+ "by_category": {
+  "apparel_and_underwear": {
+   "n": 2921,
+   "pos": 114,
+   "pos_rate": 0.039
+  },
+  "baby_kids_and_pets": {
+   "n": 2796,
+   "pos": 83,
+   "pos_rate": 0.0297
+  },
+  "beauty_and_personal_care": {
+   "n": 1500,
+   "pos": 58,
+   "pos_rate": 0.0387
+  },
+  "digital_and_electronics": {
+   "n": 908,
+   "pos": 36,
+   "pos_rate": 0.0396
+  },
+  "food_and_beverages": {
+   "n": 1673,
+   "pos": 51,
+   "pos_rate": 0.0305
+  },
+  "general": {
+   "n": 2904,
+   "pos": 84,
+   "pos_rate": 0.0289
+  },
+  "jewelry_and_collectibles": {
+   "n": 218,
+   "pos": 23,
+   "pos_rate": 0.1055
+  },
+  "shoes_and_bags": {
+   "n": 1540,
+   "pos": 80,
+   "pos_rate": 0.0519
+  },
+  "smart_home": {
+   "n": 1338,
+   "pos": 55,
+   "pos_rate": 0.0411
+  },
+  "sports_and_outdoor": {
+   "n": 881,
+   "pos": 59,
+   "pos_rate": 0.067
+  }
+ },
+ "coverage_dist": {
+  "0": 8459,
+  "1": 5897,
+  "2": 2174,
+  "3": 149
+ }
+}
