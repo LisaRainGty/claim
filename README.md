@@ -3,6 +3,12 @@
 > **C**laim-Aware Misleading-Advertising detector with **R**etrieval-augmented **C**ontrastive learning  
 > 直播电商消费者感知虚假宣传风险的端到端预测与解释框架。
 
+## Git 仓库
+
+- 远程：`git@github.com:LisaRainGty/claim.git`
+- 克隆后：`cp env.sh.example env.sh` 并填入 `MATPOOL_API_KEY`
+- 大体积数据见 `.gitignore`（`data/raw/`、processed 产物不提交）
+
 本目录是 CLAIMARC 研究项目的自包含工作区：包含 **proposal**、**主索引**与 **三份原始数据**（主播话术 SRT 切片、用户评论、商品图片）的完整硬拷贝，可独立打包/迁移，不再依赖 `/mnt/livestream` 与 `/mnt/gty/product_images` 的原始路径。
 
 ---
