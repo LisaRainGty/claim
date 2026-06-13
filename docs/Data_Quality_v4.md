@@ -19,12 +19,13 @@
 | 字段 | 值 |
 |---|---|
 | **tier** | claim_cov1（未达 3000 目标，取最大 tier） |
-| **n_pairs** | **2,170**（+198 vs 无 OCR） |
-| **正类率** | 8.5%（184，经 neg_share+explicit 重标） |
-| **coverage=0** | 0% |
-| **coverage 分布** | cov1=1538, cov2=610, cov3=22 |
-| **strict tier** | ~983（claim+cov1+aligned≥1，待 join 后复核） |
-| **3000 目标** | **未达成** |
+| **n_pairs** | **2,227**（B1 后重建，+57 vs 旧 2170） |
+| **正类率** | 7.4%（165，经 neg_share+explicit 重标） |
+| **coverage=0** | 0%（tier 内） |
+| **coverage 分布** | cov1=1580, cov2=622, cov3=25 |
+| **strict tier** | 1091（claim+cov1+aligned≥1） |
+| **claim_cov1_aligned** | 1091（同 strict） |
+| **3000 目标** | **未达成**（差 773；1298 has_claim 缺 cov） |
 
 ## 未达 3000 原因
 

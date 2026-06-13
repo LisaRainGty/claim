@@ -38,6 +38,35 @@ CANON = dict(no_cl=False, no_fusion=False, n_fusion=2, fusion_dropout=0.2, no_lo
              bs=1, accum=32, lr=2e-5, lr_head=1e-4, warmup=3, cl_epochs=6, pos_weight=-1.0)
 
 
+def _load_ckpt(path):
+    try:
+        return torch.load(path, map_location="cpu", weights_only=False)
+    except TypeError:
+        return torch.load(path, map_location="cpu")
+
+
+def _ckpt_sizes(path, keys):
+    d = _load_ckpt(path)
+    return {k: len(d[k]["y"]) for k in keys}
+
+
+def _ckpt_ok(path, splits, keys=("train", "val", "test")):
+    """折内划分变化时旧 checkpoint 会导致 shape mismatch，需重训。"""
+    if not os.path.exists(path):
+        return False
+    try:
+        got = _ckpt_sizes(path, keys)
+    except (KeyError, TypeError) as e:
+        print(f"[cv] invalid checkpoint {path}: {e}", flush=True)
+        return False
+    for k in keys:
+        exp = len(splits[k])
+        if got[k] != exp:
+            print(f"[cv] stale {path}: {k} {got[k]} != {exp}", flush=True)
+            return False
+    return True
+
+
 def make_folds(recs, n_folds, seed=0):
     y = np.array([int(r["y"]) for r in recs])
     g = np.array([r.get("room_id", r.get("product_id", i)) for i, r in enumerate(recs)])
@@ -62,7 +91,9 @@ def claimarc_fold(splits, seeds, tmpdir, fold):
     paths = []
     for s in seeds:
         out = f"{tmpdir}/cv_cm_f{fold}_s{s}.pt"
-        if not os.path.exists(out):
+        if not _ckpt_ok(out, splits):
+            if os.path.exists(out):
+                os.remove(out)
             args = SimpleNamespace(seed=s, tag=f"cv_f{fold}", dataset="", save_emb=out, **CANON)
             train(args, splits=splits, return_model=False)
             gc.collect(); torch.cuda.empty_cache()
@@ -79,19 +110,18 @@ def claimarc_fold(splits, seeds, tmpdir, fold):
 
 def baseline_fold(kind, splits, seed, tmpdir, fold):
     out = f"{tmpdir}/cv_{kind}_f{fold}.pt"
-    if not os.path.exists(out):
+    bkeys = ("val", "test")
+    if not _ckpt_ok(out, splits, keys=bkeys):
+        if os.path.exists(out):
+            os.remove(out)
         if kind in ("bge_lr",):
             a = SimpleNamespace(dataset="", kind=kind, seed=seed, save_pred=out)
-            # baselines_extra.main reads argv; call its core via a thin wrapper
             _run_extra(a, splits, out)
         else:
             a = SimpleNamespace(dataset="", kind=kind, seed=seed, save_pred=out,
                                 bs=16, lr=2e-5, epochs=4, loss="asl", gamma_neg=4.0)
             baselines_ft.run(a, splits=splits)
-    try:
-        d = torch.load(out, weights_only=False)
-    except TypeError:
-        d = torch.load(out)
+    d = _load_ckpt(out)
     return d["val"]["p"], d["val"]["y"], d["test"]["p"], d["test"]["y"], d["test"]["c"]
 
 
@@ -120,7 +150,8 @@ def main():
     ap.add_argument("--dataset", default="../data/final/dataset_verify_faithful.jsonl")
     ap.add_argument("--folds", type=int, default=5)
     ap.add_argument("--cm_seeds", type=int, nargs="+", default=[0, 1, 2])
-    ap.add_argument("--baselines", nargs="+", default=["roberta_cls", "bert_cls", "bge_lr"])
+    ap.add_argument("--baselines", nargs="+",
+                    default=["roberta_cls", "bert_cls", "bge_lr", "esim"])
     ap.add_argument("--tmpdir", default="../data/final/v2/cv_tmp")
     ap.add_argument("--out", default="../data/final/v2/cv.json")
     args = ap.parse_args()
